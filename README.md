@@ -1,45 +1,76 @@
+<div align="center">
+
 # HomeControl Pro
 
-HomeControl Pro is my native Sailfish OS client for coordinating everyday tasks at home. The Qt/QML interface brings a shared calendar, task states and a shopping list together. The client also integrates chat, recipes and Jellyfin playback.
+**Familienorganisation · Aufgaben · Vorräte · Essensplanung**
 
-[Deutsch · Lokale Demo nachbauen und einen fehlgeschlagenen Abruf testen](Nachbau.md)
+[**Schnellstart**](#lokal-ausführen) · [**Schritt für Schritt**](Nachbau.md) · [**Quellcode**](wochenplan.mjs) · [**Tests**](wochenplan.test.mjs)
 
-The exercise uses synthetic data and runs locally. It illustrates the interaction pattern independently of the native app and private backend.
+</div>
+
+HomeControl verbindet Kommunikation und Organisation im Familienalltag. In der Android-App können Familienmitglieder unter anderem miteinander sprechen, Aufgaben übernehmen und ihren Alltag planen. Für mich gehört auch der Betrieb dazu. Ich trenne die Entwicklungs- und Produktivumgebung, prüfe die Rechte verschiedener Konten und teste Änderungen vor der Übernahme in die produktive App.
+
+> **Was kann ich selbst ausprobieren?** Der originale Wochenplaner rechnet Einkaufsmengen und Preise anhand deiner Eingaben aus. Ein vollständiges Rechenbeispiel und sechs Tests liegen direkt im Repository.
 
 ## Screenshots
 
-| Calendar | Tasks | Shopping list |
+Drei Ansichten aus dem HomeControl-Projekt. Sie zeigen die Bedienung von Kalender, Aufgaben und Einkauf. Der hier veröffentlichte Wochenplaner selbst hat keine grafische Oberfläche.
+
+| Kalender | Aufgaben | Einkaufsliste |
 | :---: | :---: | :---: |
-| <img src="week.png" alt="Calendar showing upcoming events" width="220"> | <img src="tasks.png" alt="Task list showing open, review and completed states" width="220"> | <img src="shopping.png" alt="Shopping list with items to buy and checked-off items" width="220"> |
+| <img src="week.png" alt="Kalender in Listenansicht" width="220"> | <img src="tasks.png" alt="Aufgaben mit offenem, eingereichtem und erledigtem Status" width="220"> | <img src="shopping.png" alt="Einkaufsliste mit offenen und abgehakten Artikeln" width="220"> |
 
-## What I worked on
+## Vom Vorrat zum Wocheneinkauf
 
-- Calendar views for browsing dates and editing entries, with separate task and shopping views.
-- Authenticated background notifications and an in-app update check for packaged builds.
-- Preserving previously loaded tasks, chats and recipes during temporary connection failures. The client offers a retry and refreshes stale data when it returns to the foreground or connectivity becomes available.
+Ein Rezept braucht 300 g Reis. Markt A verkauft 200 g für 1,00 €, Markt B bietet 500 g für 2,30 € an. Die größere Packung hat den niedrigeren Grundpreis. Für dieses Rezept sind die **zwei kleinen Packungen für 2,00 €** trotzdem günstiger.
 
-## Case study · Recovering from a failed refresh
+Bei einer ganzen Woche kommen weitere Fragen hinzu. Reicht der vorhandene Vorrat noch für den zweiten Tag? Welche Lieferung sollte zuerst verbraucht werden? Wie belastbar ist ein Preisvergleich, wenn ein Markt für ein Produkt keinen Preis liefert?
 
-When a user switches weeks in the meal planner and the request fails, showing the new dates with the previous week's meals would be misleading. In Sailfish OS build **0.26.0-1**, the planner keeps the last successfully loaded week and its meals together until it can load the requested week.
+Der hier veröffentlichte Entwicklungsstand des Wochenplaners berechnet aus Rezepten, Personenzahl, Vorräten, Angebotspreisen und Budget eine Vorschau für bis zu sieben Tage. Er reserviert verwendete Mengen innerhalb der Berechnung. Die eingegebenen Vorräte bleiben unverändert.
 
-| Situation | Client behavior |
+```mermaid
+flowchart LR
+    A[Rezepte und Portionen] --> P[Wochenplan]
+    V[Vorräte und Haltbarkeit] --> P
+    P --> M[Fehlende Mengen]
+    M --> E[Ganze Packungen]
+    B[Angebote am Einkaufstag] --> E
+    E --> W[Warenkorb und Budgetprüfung]
+```
+
+## Was läuft und was wird entwickelt?
+
+| Bereich | Dokumentierter Stand |
 | --- | --- |
-| A refresh fails on the home screen, in chat or in recipes | Keep the last loaded content visible and offer a retry. |
-| Connectivity returns or the app comes back to the foreground | Refresh stale content on the visible page. |
-| Several refresh events arrive together | Combine overlapping requests to avoid duplicate work. |
+| Android und Familienorganisation | Die produktive App enthält Aufgaben mit Punkten und Belohnungen, Wochenübersicht und einen lokalen KI-Chat. Sprach- und Videoanrufe sind bestätigt. Für Gruppenanrufe stehen weitere Gerätetests aus. |
+| Essen und Einkauf | In der Entwicklungsumgebung sind Vorratsverwaltung, Rezeptübernahme und Einkaufslisten dokumentiert. Kamera, Barcode und Mengen müssen auch am echten Gerät geprüft werden. |
+| Preisvergleich | 21 lokale Tests für Berechnung und Abruf. Die Datenbanktests mit zwei Testfamilien prüfen die Trennung von Preisen und Produktzuordnungen. Die vollständige Abnahme des Android-Ablaufs steht aus. |
+| Automatische Essensplanung | Der Quellstand in diesem Repository ist ein eigenständig testbares Entwicklungsmodul. Die sechs Tests betreffen seine Berechnungslogik. Eine Integration dieses Stands in die produktive App ist damit nicht belegt. |
+| Sailfish OS | Für Jolla-Geräte gibt es einen eigenen Client mit Qt und QML. Die [Jolla Build Factory](https://github.com/Shanomac88/jolla-build-factory) dokumentiert den separaten Paketbau. |
 
-### How I checked it
+## Lokal ausführen
 
-VM regression tests covered simulated HTTP 503 responses, overlapping requests, revoked permissions, chat drafts, calendar events, recipes and push notifications. In ten simulated runs per version, load times were comparable to 0.25.2. Switching between Wi-Fi and mobile data and testing the system keyboard still require a physical device.
+Mit Git und Node.js 24 kannst du in einem neuen Arbeitsordner direkt loslegen. Falls du das ZIP heruntergeladen hast, starte im entpackten Ordner bei der dritten Zeile.
 
-## Related Android development
+```sh
+git clone https://github.com/Shanomac88/homecontrol-pro.git
+cd homecontrol-pro
+node --test wochenplan.test.mjs
+node mein-plan.mjs
+```
 
-The HomeControl 3.0 roadmap also covers a separate Android app. One development milestone focuses on comparing grocery prices when pack sizes differ. A lower unit price can still mean a higher total if the shopper has to buy an extra pack.
+Erwartet werden sechs erfolgreiche Tests. Das [ausführbare Beispiel](mein-plan.mjs) liefert anschließend diese Werte.
 
-- **Local checks:** 21 tests passed for retrieval and calculation, including whole-pack rounding, unit conversion, offer dates and unavailable providers.
-- **Data isolation:** PostgreSQL tests used two test households to check that manual prices and product mappings stayed separate.
-- **Release status:** These results describe development tests. The Android workflow still needs end-to-end validation before release.
+| Markt A | Markt B | Günstigste Kombination | Ersparnis |
+| ---: | ---: | ---: | ---: |
+| 3,50 € | 3,20 € | 2,90 € | 0,30 € |
 
-## Related work
+Nur Reis und Mehl sind auf beiden Seiten vergleichbar. Mit Salz sind 3,40 € bekannt. Für Zucker fehlt ein Preis. Daher kann das Modul die Einhaltung des Budgets noch nicht bestätigen.
 
-[Jolla Build Factory](https://github.com/Shanomac88/jolla-build-factory) documents the separate workflow for building and validating native Sailfish RPM packages. [Portfolio](https://github.com/Shanomac88)
+Die [Anleitung](Nachbau.md) zeigt den vollständigen Aufruf, die Eingabefelder und die Berechnung des Warenkorbs. Es sind keine zusätzlichen Pakete, Konten oder Server erforderlich.
+
+## Umfang des Repositories
+
+Öffentlich verfügbar sind das originale Wochenplanungsmodul, seine Tests, die Anleitung und die drei Projektbilder. Der vollständige Android-Client, die privaten Backend-Dienste, die Datenbankinhalte und die internen Updatewege sind hier nicht enthalten. Die Anleitung endet deshalb beim ausführbaren Planungsmodul.
+
+[Zurück zum Portfolio](https://github.com/Shanomac88)

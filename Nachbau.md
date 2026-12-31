@@ -1,40 +1,134 @@
-# HomeControl Pro nachbauen · Wochenwechsel bei einem Serverfehler
+# HomeControl · Den originalen Wochenplaner ausführen und prüfen
 
-**Lernziel** · Wenn sich der Essensplan für die nächste Woche nicht laden lässt, müssen Datum und angezeigte Mahlzeiten zusammenpassen. Diese kleine Webanwendung demonstriert das Verhalten der nativen Qt/QML-App mit einem lokalen HTTP-Server, zwei Beispielwochen und einer echten HTTP-503-Antwort. Die private App und ihr Backend sind für den Versuch entbehrlich.
+Dieser Leitfaden verwendet [wochenplan.mjs](wochenplan.mjs) und [wochenplan.test.mjs](wochenplan.test.mjs) aus dem Entwicklungsstand für die automatische Essensplanung. Alle Zahlen im ersten Versuch stammen aus dem mitgelieferten Test „Gleiche Vergleichsmenge trotz einseitiger und fehlender Preise“.
 
-## 1. Start in einem leeren Ordner
+**Am Ende kannst du nachvollziehen**, warum die Kombination beider Märkte 2,90 € kostet, wieso 3,40 € an bekannten Einkaufskosten entstehen und weshalb das Budget trotzdem unbestätigt bleibt.
 
-Installiere eine aktuelle Node.js-LTS-Version ab 22. Kopiere [demo.mjs](demo.mjs), [ansicht.mjs](ansicht.mjs) und [index.html](index.html) in dasselbe Verzeichnis. Öffne darin ein Terminal. Es werden keine zusätzlichen Pakete installiert.
+[Vorbereitung](#vorbereitung) · [Berechnung](#berechnung) · [Kontrollwerte](#kontrollwerte) · [Vorräte](#vorraete) · [Algorithmus](#algorithmus) · [Fehlersuche](#fehlersuche)
+
+<a name="vorbereitung"></a>
+
+## 1. Projekt holen und Ausgangszustand prüfen
+
+Installiere [Node.js](https://nodejs.org/en/download) in der Version 24 und optional Git. Öffne ein Terminal in einem neuen Arbeitsordner. Entweder auf GitHub **Code → Download ZIP** wählen, das ZIP entpacken und im entpackten Ordner ein Terminal öffnen oder die folgenden zwei Befehle verwenden.
+
+```sh
+git clone https://github.com/Shanomac88/homecontrol-pro.git
+cd homecontrol-pro
+```
+
+Im Projektordner ausführen.
 
 ```sh
 node --version
-node demo.mjs --test
-node demo.mjs
+node --test wochenplan.test.mjs
 ```
 
-Nach der Erfolgsmeldung des Tests startet der letzte Befehl den Server. Öffne `http://127.0.0.1:8787/` im Browser desselben Rechners. Der Server lauscht ausschließlich auf IPv4-Loopback. Die HTML-Datei braucht den lokalen Server für ihre API.
+**Erwartung** · Sechs Tests bestanden, kein Fehler. Die Tests verwenden ausschließlich die Node.js-Standardbibliothek. Die Dateien müssen im selben Ordner liegen. Es gibt keinen Installationsschritt mit npm und keinen laufenden Webdienst.
 
-## 2. Den Fehler sichtbar machen
+<a name="berechnung"></a>
 
-1. **Woche 1** öffnen. Notiere die Tage 4.–10. Januar und das Gericht Gemüsesuppe. Hake die Aufgabe und den Einkauf ab.
-2. **Woche 2 mit Fehler laden** anklicken. Die Anfrage an `/woche/1?fehler=1` antwortet mit HTTP 503. Erwartet werden die Fehlermeldung, weiterhin Woche 1, Gemüsesuppe und beide Häkchen.
-3. **Erneut versuchen** anklicken. Jetzt müssen gleichzeitig das Datum 11.–17. Januar, Ofenkartoffeln und die neuen Listen erscheinen. Die Häkchen werden beim erfolgreichen Laden zurückgesetzt.
-4. Über **Woche 1** zurückkehren. Bei geöffneten Entwicklerwerkzeugen unter Netzwerk die fehlgeschlagene Anfrage und die erfolgreiche Wiederholung vergleichen. Im Terminal liefert `curl -i "http://127.0.0.1:8787/woche/1?fehler=1"` unabhängig vom Browser denselben Fehlerstatus. Unter Windows bei Bedarf `curl.exe` wählen.
+## 2. Den Preisvergleich selbst aufrufen
 
-## 3. So funktioniert der Nachbau
+Öffne die mitgelieferte Datei [mein-plan.mjs](mein-plan.mjs). Du kannst sie direkt ausführen. Für eigene Versuche kopiere sie unter einem neuen Namen. Die Datei ruft die unveränderte Funktion `previewWeek` auf. Markt A und B und die Preise sind Testwerte.
 
-| Datei | Aufgabe | Eigene Erweiterung |
-| --- | --- | --- |
-| demo.mjs | Zwei Datensätze, erlaubte Pfade, Antwortcodes und Selbsttest | In Woche 2 das Gericht ändern und den Server neu starten |
-| ansicht.mjs | Angefragte Woche und erfolgreich geladene Daten getrennt halten | Eine Meldung für einen fehlgeschlagenen Erstabruf prüfen |
-| index.html | Bedienung, Beschriftungen und Statusausgabe | Eine weitere Karte für eine Notiz ergänzen |
+```js
+import { previewWeek } from './wochenplan.mjs'
 
-`ladeWoche` ersetzt das Datenobjekt erst nach einer erfolgreichen Antwort. Bei einem Fehler bleiben die bisherigen Daten erhalten, während `ziel` auf die gewünschte Woche zeigt. Damit fragt die Wiederholung die richtige Woche ab. Die Demo hält Eingaben nur im Arbeitsspeicher. Authentifizierung, Chats, externe Kalender und Konten sind hier bewusst ausgeklammert.
+const tag = '2027-01-04'
+const angebot = (product, market, size, cents) => ({
+  product, market, size, cents, unit: 'g', from: tag, to: tag
+})
 
-## 4. Prüfen und beenden
+const eingabe = {
+  shoppingDay: tag,
+  days: [tag],
+  people: 2,
+  budgetCents: 2000,
+  markets: ['A', 'B'],
+  recipes: [{
+    id: 'Reis',
+    servings: 2,
+    ingredients: ['Reis', 'Mehl', 'Salz', 'Zucker'].map(product =>
+      ({ product, quantity: 300, unit: 'g' }))
+  }],
+  offers: [
+    angebot('Reis', 'A', 200, 100),
+    angebot('Reis', 'B', 500, 230),
+    angebot('Mehl', 'A', 500, 150),
+    angebot('Mehl', 'B', 300, 90),
+    angebot('Salz', 'B', 500, 50)
+  ]
+}
 
-Bei einer leeren Seite zuerst die Adresse und die Serverausgabe prüfen. Bei belegtem Port läuft eventuell schon eine Instanz. Nur die eigene Demo mit Strg+C beenden. Im Selbsttest wird automatisch ein freier Port gewählt.
+const ergebnis = previewWeek(eingabe)
+console.log(JSON.stringify(ergebnis, null, 2))
+```
 
-Der Test prüft die HTTP-Antworten, den Datenstand nach dem Fehler, den Wiederholungsversuch und die Beschränkung der Pfade und Methoden. Die Darstellung und die Häkchen lassen sich mit Schritt 2 manuell abnehmen. Für eine native Umsetzung bleiben Gerätewechsel, Bildschirmtastatur und echte Netzwechsel eigene Prüfungen.
+Starte die Berechnung mit `node mein-plan.mjs`. Das Ergebnis enthält `meals` für die Tagesauswahl, `basket` für die fehlenden Waren und `budgetVerified` für die Budgetprüfung. Die absichtlich einheitlichen Mengen prüfen die Rechenlogik und sind keine Rezeptempfehlung.
 
-[Originalprojekt und Screenshots](README.md) · [Node.js](https://nodejs.org/en/download)
+<a name="kontrollwerte"></a>
+
+## 3. Ausgabe von Hand nachrechnen
+
+Für jedes Angebot teilt das Modul die fehlende Menge durch die Packungsgröße und rundet auf die nächste ganze Packung auf. Erst dann multipliziert es mit dem Packungspreis.
+
+| Zutat | Fehlmenge | Markt A | Markt B | Günstigster bekannter Einkauf |
+| --- | ---: | ---: | ---: | ---: |
+| Reis | 300 g | 2 × 100 ct | 1 × 230 ct | 200 ct |
+| Mehl | 300 g | 1 × 150 ct | 1 × 90 ct | 90 ct |
+| Salz | 300 g | kein Preis | 1 × 50 ct | 50 ct |
+| Zucker | 300 g | kein Preis | kein Preis | offen |
+
+Nur Reis und Mehl sind auf beiden Seiten vergleichbar. Die Zeilen für Salz und Zucker bleiben sichtbar, beeinflussen aber den direkten Vergleich nicht.
+
+| Feld | Sollwert | Bedeutung |
+| --- | ---: | --- |
+| `basket.comparison.comparable` | 2 | Anzahl der beidseitig bepreisten Zutaten |
+| `basket.comparison.markets.A` | 350 | 200 + 150 Cent |
+| `basket.comparison.markets.B` | 320 | 230 + 90 Cent |
+| `basket.comparison.combined` | 290 | Reis von A und Mehl von B |
+| `basket.comparison.savings` | 30 | 320 − 290 Cent |
+| `basket.knownCents` | 340 | einschließlich 50 Cent für Salz |
+| `basket.complete` | false | Preis für Zucker fehlt |
+| `budgetVerified` | false | der gesamte Einkauf ist noch nicht bepreist |
+
+<a name="vorraete"></a>
+
+## 4. Vorräte und Haltbarkeit einbeziehen
+
+Setze im Beispiel direkt **vor** `const ergebnis = previewWeek(eingabe)` die folgende Zeile ein.
+
+```js
+eingabe.stock = [{ product: 'Zucker', unit: 'g', quantity: 300, until: tag }]
+```
+
+Erneut starten. Der vorhandene Zucker reicht für diesen Tag. Die bekannten Kosten bleiben 340 Cent. `basket.complete` und `budgetVerified` sind jetzt beide wahr. Setze das Ablaufdatum danach auf `'2027-01-03'`. Der Vorrat ist vor dem Essen abgelaufen. Zucker fehlt wieder und das Budget ist offen.
+
+Für den Mehrtagestest in der Testdatei den ersten Test lesen. Vier Personen brauchen an zwei Tagen je 600 g Reis. Von 1.200 g Bedarf werden zusammen 950 g Vorrat abgezogen. Es fehlen **250 g**. Die zuerst ablaufende Lieferung wird zuerst verbraucht. Die ursprüngliche Eingabe bleibt erhalten.
+
+<a name="algorithmus"></a>
+
+## 5. Wie die Tagesauswahl funktioniert
+
+- `days` enthält ein bis sieben aufsteigend sortierte Tage ab dem Einkaufstag. Die Datumsangaben verwenden `JJJJ-MM-TT`. `people` ist eine positive ganze Zahl, `budgetCents` ein nicht negativer ganzzahliger Centbetrag.
+- `recipes` enthält Kennung, Portionen und Zutaten. Ein Produkt verwendet überall dieselbe Einheit aus `g`, `ml` oder `pcs`. `excluded` filtert Zutaten, `preferred` enthält bevorzugte Rezeptkennungen.
+- Das Modul betrachtet genau zwei Märkte. Für Angebote zählt die Gültigkeit am Einkaufstag, für Vorräte die Haltbarkeit am jeweiligen Essenstag. Bereits eingeplante Mengen stehen am Folgetag nicht erneut zur Verfügung.
+- Pro Tag fällt eine lokale Entscheidung. Zuerst werden Kandidaten über dem bekannten Budget ausgeschlossen. Danach zählen vollständige Preise, bald ablaufende Vorräte, Abwechslung, Vorlieben und bekannte Kosten. Der Algorithmus garantiert kein globales Wochenoptimum.
+- Falls kein Kandidat passt, bleibt der Tag offen. Auch bei einer fehlenden Preisangabe kann ein Vorschlag erscheinen. Eine Budgetbestätigung verlangt vollständige Preise und eine Belegung aller Tage.
+
+<a name="fehlersuche"></a>
+
+## 6. Fehler eingrenzen und Änderungen zurücknehmen
+
+| Beobachtung | Kontrolle |
+| --- | --- |
+| Modul nicht gefunden | Schreibweise, Dateiendung und gemeinsamer Ordner beider Dateien |
+| Produkt oder Einheit prüfen | Dasselbe Produkt darf nicht gleichzeitig in g und ml vorkommen |
+| Tage prüfen | Reihenfolge, doppelte Tage und Einkaufstag |
+| Kein Vergleich | Für mindestens ein fehlendes Produkt müssen beide Märkte gültige Angebote liefern |
+| Ein Tag hat keine Rezept-ID | Ausschlüsse und verbleibendes Budget prüfen |
+
+Die acht Werte aus Schritt 3 nach jeder Änderung erneut vergleichen. Zum Rückbau die eigene Kopie aus dem Projektordner nehmen und die mitgelieferte Beispieldatei unverändert lassen. `node --test wochenplan.test.mjs` prüft weiterhin den unveränderten Originalstand. Die Funktion speichert weder Vorratsänderungen noch Preise und spricht keine privaten HomeControl-Dienste an.
+
+[Zur Projektübersicht](README.md)
