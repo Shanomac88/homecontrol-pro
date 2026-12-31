@@ -2,6 +2,12 @@
 
 HomeControl Pro is my native Sailfish OS client for coordinating everyday tasks at home. The Qt/QML interface brings a shared calendar, task states and a shopping list together. The client also integrates chat, recipes and Jellyfin playback.
 
+## Screenshots
+
+| Calendar | Tasks | Shopping list |
+| :---: | :---: | :---: |
+| <img src="week.png" alt="Calendar showing upcoming events" width="220"> | <img src="tasks.png" alt="Task list showing open, review and completed states" width="220"> | <img src="shopping.png" alt="Shopping list with items to buy and checked-off items" width="220"> |
+
 ## What I worked on
 
 - Calendar views for browsing dates and editing entries, with separate task and shopping views.
