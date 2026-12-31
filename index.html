@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomeControl · Demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5fa;color:#172e47;font:17px/1.5 system-ui}main{max-width:680px;margin:auto;padding:5vh 20px}
+small{font-weight:700;color:#1d6b67;letter-spacing:.11em}h1{font-size:clamp(23px,5vw,32px);line-height:1.25}h2{font-size:15px;color:#3e6189;margin:0 0 .4em}
+section{background:white;border:1px solid #dfe6f0;padding:16px;border-radius:12px;margin:12px 0}
+button{color:white;background:#194878;padding:10px 15px;border:none;border-radius:9px;font:inherit;cursor:pointer;margin:4px 2px}
+#fail{color:#883c0b;background:#ffeddb}#retry{background:#086858}#status{padding:10px 12px;color:#125d54;background:#e1f3eb;border-left:4px solid}
+#status.warn{color:#8e4000;background:#fff2df}input{width:18px;height:18px;accent-color:#086858}input:checked+span{text-decoration:line-through}footer{font-size:14px;color:#51657d;margin-top:24px}
+</style><main><small>HOMECONTROL · LOKALE DEMO</small>
+<h1 id="title">Woche laden …</h1>
+<button id="start">Woche 1</button><button id="next">Woche 2</button><button id="fail">Woche 2 mit Fehler laden</button>
+<p id="status" role="status">Bitte warten …</p><button id="retry" hidden>Erneut versuchen</button>
+<section><h2>Kalender</h2><span id="event"></span></section><section><h2>Essensplan</h2><span id="meal"></span></section>
+<section><h2>Aufgabe</h2><label><input type="checkbox"> <span id="task"></span></label></section>
+<section><h2>Einkauf</h2><label><input type="checkbox"> <span id="item"></span></label></section>
+<footer>Alle Daten sind erfunden. Beim erfolgreichen Laden einer Woche werden die Häkchen zurückgesetzt.</footer></main>
+<script type="module" src="/ansicht.mjs"></script></html>
