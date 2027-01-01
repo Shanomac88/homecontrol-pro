@@ -4,7 +4,7 @@
 
 **Familienorganisation · Aufgaben · Vorräte · Essensplanung**
 
-[**Schnellstart**](#lokal-ausführen) · [**Schritt für Schritt**](Nachbau.md) · [**Quellcode**](wochenplan.mjs) · [**Tests**](wochenplan.test.mjs)
+[**Drei Tage planen**](Praxis.md) · [**Schnellstart**](#lokal-ausführen) · [**Schritt für Schritt**](Nachbau.md) · [**Quellcode**](wochenplan.mjs) · [**Tests**](wochenplan.test.mjs)
 
 </div>
 
