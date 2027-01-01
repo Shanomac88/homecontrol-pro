@@ -1,14 +1,47 @@
-<div align="center">
-
 # HomeControl Pro
 
-**Familienorganisation · Aufgaben · Vorräte · Essensplanung**
+**Familienkalender · Messenger · Standortfreigabe · Jellyfin · KI-Chat · Aufgaben**
 
-[**Oberfläche und App-Funktionen**](Bedienung.md) · [**Drei Tage planen**](Praxis.md) · [**Schnellstart**](#lokal-ausführen) · [**Schritt für Schritt**](Nachbau.md) · [**Quellcode**](wochenplan.mjs) · [**Tests**](wochenplan.test.mjs)
+[**Rundgang als ZIP**](https://github.com/Shanomac88/homecontrol-pro/archive/refs/heads/main.zip) · [**Bedienung und Anbindungen**](Bedienung.md) · [**Wochenplaner nachbauen**](Nachbau.md) · [**Drei Tage planen**](Praxis.md)
 
 </div>
 
-HomeControl verbindet Kommunikation und Organisation im Familienalltag. Die Startseite bündelt Termine und Aufgaben. Im Kalender wird ein gemeinsamer Termin geplant, im Chat besprochen und unter Aufgaben festgehalten. Für persönliche Fragen gibt es einen eigenen KI-Chat. Standortfreigaben, Medien und Einkauf ergänzen die Familienorganisation.
+## Vom ersten Blick aufs Wetter bis zum gemeinsamen Termin
+
+Wie plant man ein Picknick, wenn alle zu unterschiedlichen Zeiten unterwegs sind? Auf **Start** siehst du den Tag, im **Chat** vereinbart ihr den Treffpunkt und im **Kalender** haltet ihr die Uhrzeit fest.
+
+![Beispielansichten der Tagesübersicht mit Wetter, des Gruppenchats und des Kalenders mit der vollständigen Menüleiste](Rundgang-1.svg)
+
+**Selbst durchklicken** · Lade das [Projekt als ZIP](https://github.com/Shanomac88/homecontrol-pro/archive/refs/heads/main.zip) herunter, entpacke den ganzen Ordner und öffne [HomeControl.html](HomeControl.html) darin im Browser. Wähle unten im Handy einen Reiter oder daneben ein Thema. Die GitHub-Dateiansicht zeigt den Quelltext. Für den Rundgang brauchst du kein Konto und keinen Server.
+
+### Die sechs Reiter im PRO-Menü
+
+| Reiter | Was du dort machst |
+| --- | --- |
+| [Start](Bedienung.md#start) | Tagesübersicht prüfen und Favoriten öffnen. Wetter und Favoriten sind für eine Android-Entwicklungsversion dokumentiert. |
+| [Chat](Bedienung.md#chat) | Nachrichten, Bilder und Sprachnachrichten austauschen oder einen Anruf beginnen. |
+| [Kalender](Bedienung.md#kalender) | Einen Termin eintragen und die Sichtbarkeit im gemeinsamen Kalender prüfen. |
+| [Jellyfin](Bedienung.md#anbindungen) | Eigene Medien über eine angebundene Bibliothek öffnen. |
+| [KI-Chat](Bedienung.md#ki-chat) | Eine persönliche Packliste vorbereiten und selbst entscheiden, was du mit der Gruppe teilst. |
+| Bereiche | Weitere Funktionen wie Aufgaben, Einkauf und Schule finden. |
+
+![Beispielansichten der Medienbibliothek, des persönlichen KI-Chats und der Bereichsauswahl](Rundgang-2.svg)
+
+### Wer bringt was mit?
+
+Lege die Decke als Aufgabe an und hake gekaufte Artikel ab. Eine Standortfreigabe ist freiwillig. Die Geräteberechtigung und die Freigabe für andere Konten sind zwei getrennte Entscheidungen.
+
+![Beispielansichten der ausgeschalteten Standortfreigabe, der Aufgaben und der Einkaufsliste](Rundgang-3.svg)
+
+> **Bildnachweis** · Die neun Ansichten oben sind Illustrationen aus dem Offline-Rundgang mit erfundenen Daten. Sie verbinden dokumentierte Funktionen verschiedener Entwicklungsstände. Der Rundgang simuliert die Navigation. Er sendet keine Nachrichten, ruft keine Wetterdaten ab und erfasst keinen Standort.
+
+## Drei Originalbilder aus dem Projekt
+
+Auf den vollständigen Bildern von Kalender und Einkauf siehst du unten **Start · Chat · Kalender · Jellyfin · Mehr**. Dieser Stand hat fünf Einträge. Im oben dargestellten PRO-Menü kommt der KI-Chat hinzu und der letzte Reiter heißt Bereiche. Das Aufgabenbild zeigt keine untere Leiste.
+
+| Kalender | Aufgaben | Einkaufsliste |
+| :---: | :---: | :---: |
+| [<img src="week.png" alt="Kalender in Listenansicht" width="320">](week.png) | [<img src="tasks.png" alt="Aufgaben mit offenem, eingereichtem und erledigtem Status" width="320">](tasks.png) | [<img src="shopping.png" alt="Einkaufsliste mit offenen und abgehakten Artikeln" width="320">](shopping.png) |
 
 ## Was möchtest du ausprobieren?
 
@@ -19,14 +52,6 @@ HomeControl verbindet Kommunikation und Organisation im Familienalltag. Die Star
 | Etwas aus dem Repository ausführen | [Wochenplaner nachbauen](Nachbau.md) und mit eigenen Beispieldaten [drei Tage planen](Praxis.md). |
 
 Die Android-App und die Weboberfläche haben eigene Veröffentlichungsstände. Wetter und Favoriten sind in einem Entwicklungsstand der Startseite dokumentiert. Die [Bedienungsanleitung](Bedienung.md) zeigt den belegten Funktionsumfang und die zugehörigen Prüfungen.
-
-## Screenshots
-
-Drei Ansichten aus dem HomeControl-Projekt. Sie zeigen die Bedienung von Kalender, Aufgaben und Einkauf. Der hier veröffentlichte Wochenplaner selbst hat keine grafische Oberfläche.
-
-| Kalender | Aufgaben | Einkaufsliste |
-| :---: | :---: | :---: |
-| <img src="week.png" alt="Kalender in Listenansicht" width="220"> | <img src="tasks.png" alt="Aufgaben mit offenem, eingereichtem und erledigtem Status" width="220"> | <img src="shopping.png" alt="Einkaufsliste mit offenen und abgehakten Artikeln" width="220"> |
 
 ## Vom Vorrat zum Wocheneinkauf
 
@@ -79,6 +104,6 @@ Die [Anleitung](Nachbau.md) zeigt den vollständigen Aufruf, die Eingabefelder u
 
 ## Umfang des Repositories
 
-Öffentlich verfügbar sind das originale Wochenplanungsmodul, seine Tests, die Anleitung und die drei Projektbilder. Der vollständige Android-Client, die privaten Backend-Dienste, die Datenbankinhalte und die internen Updatewege sind hier nicht enthalten. Der [Bedienungsleitfaden](Bedienung.md) dokumentiert die übrigen Funktionen anhand eines eingerichteten Testsystems. Der ausführbare Nachbau hier im Repository ist der Wochenplaner.
+Öffentlich verfügbar sind das originale Wochenplanungsmodul, seine Tests, der Offline-Rundgang, die Anleitung und die drei Projektbilder. Der vollständige Android-Client, die privaten Backend-Dienste, die Datenbankinhalte und die internen Updatewege sind hier nicht enthalten. Der [Bedienungsleitfaden](Bedienung.md) dokumentiert die übrigen Funktionen anhand eines eingerichteten Testsystems. Der ausführbare Nachbau hier im Repository ist der Wochenplaner.
 
 [Zurück zum Portfolio](https://github.com/Shanomac88)
