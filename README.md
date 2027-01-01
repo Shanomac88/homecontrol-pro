@@ -4,13 +4,21 @@
 
 **Familienorganisation · Aufgaben · Vorräte · Essensplanung**
 
-[**Drei Tage planen**](Praxis.md) · [**Schnellstart**](#lokal-ausführen) · [**Schritt für Schritt**](Nachbau.md) · [**Quellcode**](wochenplan.mjs) · [**Tests**](wochenplan.test.mjs)
+[**Oberfläche und App-Funktionen**](Bedienung.md) · [**Drei Tage planen**](Praxis.md) · [**Schnellstart**](#lokal-ausführen) · [**Schritt für Schritt**](Nachbau.md) · [**Quellcode**](wochenplan.mjs) · [**Tests**](wochenplan.test.mjs)
 
 </div>
 
-HomeControl verbindet Kommunikation und Organisation im Familienalltag. In der Android-App können Familienmitglieder unter anderem miteinander sprechen, Aufgaben übernehmen und ihren Alltag planen. Für mich gehört auch der Betrieb dazu. Ich trenne die Entwicklungs- und Produktivumgebung, prüfe die Rechte verschiedener Konten und teste Änderungen vor der Übernahme in die produktive App.
+HomeControl verbindet Kommunikation und Organisation im Familienalltag. Die Startseite bündelt Termine und Aufgaben. Im Kalender wird ein gemeinsamer Termin geplant, im Chat besprochen und unter Aufgaben festgehalten. Für persönliche Fragen gibt es einen eigenen KI-Chat. Standortfreigaben, Medien und Einkauf ergänzen die Familienorganisation.
 
-> **Was kann ich selbst ausprobieren?** Der originale Wochenplaner rechnet Einkaufsmengen und Preise anhand deiner Eingaben aus. Ein vollständiges Rechenbeispiel und sechs Tests liegen direkt im Repository.
+## Was möchtest du ausprobieren?
+
+| Ziel | Einstieg |
+| --- | --- |
+| Die App verstehen | [Oberfläche, Wetter, Kalender, Chat, Standort und KI-Chat](Bedienung.md) mit Bildern und Testfällen kennenlernen. |
+| Website, App und Dienste einordnen | [Weboberfläche und Anbindungen](Bedienung.md#anbindungen) mit getrennten Prüfwegen für Browser, Android und externe Dienste lesen. |
+| Etwas aus dem Repository ausführen | [Wochenplaner nachbauen](Nachbau.md) und mit eigenen Beispieldaten [drei Tage planen](Praxis.md). |
+
+Die Android-App und die Weboberfläche haben eigene Veröffentlichungsstände. Wetter und Favoriten sind in einem Entwicklungsstand der Startseite dokumentiert. Die [Bedienungsanleitung](Bedienung.md) zeigt den belegten Funktionsumfang und die zugehörigen Prüfungen.
 
 ## Screenshots
 
@@ -42,7 +50,7 @@ flowchart LR
 
 | Bereich | Dokumentierter Stand |
 | --- | --- |
-| Android und Familienorganisation | Die produktive App enthält Aufgaben mit Punkten und Belohnungen, Wochenübersicht und einen lokalen KI-Chat. Sprach- und Videoanrufe sind bestätigt. Für Gruppenanrufe stehen weitere Gerätetests aus. |
+| Android und Familienorganisation | Die produktive App enthält Aufgaben mit Punkten und Belohnungen, Wochenübersicht und einen persönlichen KI-Chat. Messenger, Standortfreigaben und Kalender sind ebenfalls dokumentiert. Sprach- und Videoanrufe wurden in früheren Fassungen getestet. Der Gerätetest von Gruppenanrufen ist ein eigener Prüfschritt. |
 | Essen und Einkauf | In der Entwicklungsumgebung sind Vorratsverwaltung, Rezeptübernahme und Einkaufslisten dokumentiert. Kamera, Barcode und Mengen müssen auch am echten Gerät geprüft werden. |
 | Preisvergleich | 21 lokale Tests für Berechnung und Abruf. Die Datenbanktests mit zwei Testfamilien prüfen die Trennung von Preisen und Produktzuordnungen. Die vollständige Abnahme des Android-Ablaufs steht aus. |
 | Automatische Essensplanung | Der Quellstand in diesem Repository ist ein eigenständig testbares Entwicklungsmodul. Die sechs Tests betreffen seine Berechnungslogik. Eine Integration dieses Stands in die produktive App ist damit nicht belegt. |
@@ -71,6 +79,6 @@ Die [Anleitung](Nachbau.md) zeigt den vollständigen Aufruf, die Eingabefelder u
 
 ## Umfang des Repositories
 
-Öffentlich verfügbar sind das originale Wochenplanungsmodul, seine Tests, die Anleitung und die drei Projektbilder. Der vollständige Android-Client, die privaten Backend-Dienste, die Datenbankinhalte und die internen Updatewege sind hier nicht enthalten. Die Anleitung endet deshalb beim ausführbaren Planungsmodul.
+Öffentlich verfügbar sind das originale Wochenplanungsmodul, seine Tests, die Anleitung und die drei Projektbilder. Der vollständige Android-Client, die privaten Backend-Dienste, die Datenbankinhalte und die internen Updatewege sind hier nicht enthalten. Der [Bedienungsleitfaden](Bedienung.md) dokumentiert die übrigen Funktionen anhand eines eingerichteten Testsystems. Der ausführbare Nachbau hier im Repository ist der Wochenplaner.
 
 [Zurück zum Portfolio](https://github.com/Shanomac88)
