@@ -2,7 +2,7 @@
 
 HomeControl Pro bündelt Aufgaben im Familienalltag. Auf der Startseite sieht man, was heute ansteht. Im Kalender wird ein gemeinsamer Termin geplant, im Messenger besprochen und unter Aufgaben festgehalten. Einkauf und Vorräte helfen anschließend bei der Vorbereitung. Die Standortfreigabe und der persönliche KI-Chat haben eigene Zwecke und eigene Zugriffsgrenzen.
 
-[Startseite und Wetter](#start) · [Kalender](#kalender) · [Chat und Anrufe](#chat) · [Standort](#standort) · [KI-Chat](#ki-chat) · [Anbindungen](#anbindungen) · [Nachbauen und prüfen](#nachbauen)
+[Startseite und Wetter](#start) · [Kalender](#kalender) · [Chat und Anrufe](#chat) · [Standort](#standort) · [KI-Chat](#ki-chat) · [Anbindungen](#anbindungen) · [Kompletter Durchlauf](#durchlauf) · [Nachbauen und prüfen](#nachbauen)
 
 | Einstieg | Voraussetzung | Ergebnis |
 | --- | --- | --- |
@@ -113,6 +113,31 @@ Das Diagramm zeigt die Zuständigkeiten der Bausteine. Der öffentliche Wochenpl
 | Bei einem Kontakt fehlt der Standort. | Zustimmung, Freigabe, letzte Aktualisierung und Android-Berechtigung einzeln prüfen. |
 | Der KI-Chat öffnet sich, beim Senden passiert nichts. | Sichtbarkeit der Chatliste von der Anfrage an den angebundenen Dienst trennen. Erwartete Antwort und Oberfläche separat prüfen. |
 | Die Medienliste lädt, die Wiedergabe beginnt nicht. | Erreichbarkeit, ein rechtmäßig verfügbares Testmedium und tatsächlichen Wiedergabestart separat prüfen. |
+
+<a name="durchlauf"></a>
+
+## Ein kompletter Durchlauf mit zwei Testkonten
+
+Lege in einer eingerichteten Testinstanz zwei Testkonten **A** und **B** an. Plane ein Picknick mit erfundenen Daten. Halte pro Schritt fest, welche App- oder Webversion geöffnet war, mit welchem Konto du gearbeitet hast und was du gesehen hast. Starte mit Android und wiederhole anschließend nur die in deiner Webfassung verfügbaren Schritte im Browser.
+
+[Start, Chat und Kalender](Rundgang-1.svg) · [Jellyfin, KI-Chat und Bereiche](Rundgang-2.svg) · [Standort, Aufgaben und Einkauf](Rundgang-3.svg)
+
+Die verlinkten Illustrationen verwenden Beispieldaten. Die Originalbilder weiter oben zeigen drei einzelne Projektansichten.
+
+| Schritt | Wo du anfängst | Erwartete Beobachtung |
+| --- | --- | --- |
+| 1. Den Tag überblicken | **Start** · Tagesübersicht und, falls vorhanden, Wetter und Favoriten | Ein Favorit öffnet den passenden Bereich. Wetter und Kalender lassen sich getrennt prüfen. |
+| 2. Den Treffpunkt abstimmen | **Chat** · A sendet „Treffen am Eingang“ an B | B sieht die Nachricht im richtigen Chat. Teste danach Bild, Sprache und Anruf einzeln, sofern verfügbar. |
+| 3. Gemeinsamen Termin anlegen | **Kalender** · A trägt „Picknick im Testpark“ für Samstag um 14 Uhr ein | B sieht den Termin mit derselben Uhrzeit, wenn der ausgewählte Kalender freigegeben ist. |
+| 4. Die Vorbereitung verteilen | **Bereiche → Aufgaben** · B übernimmt „Decke einpacken“ | Die Aufgabe wechselt je nach Fassung ihren Status. A prüft die Änderung nach Aktualisierung. |
+| 5. Einkäufe abhaken | **Bereiche → Einkauf** · B hakt Wasser ab | A sieht, dass Wasser erledigt ist. Andere Einträge behalten ihren Status. |
+| 6. Persönliche Unterhaltung prüfen | **KI-Chat** · A erstellt eine Unterhaltung mit einem neutralen Testtext | B sieht die Unterhaltung in seinem Konto nicht. Bei einem Fehler Chatliste, Kontozuordnung und Antwortdienst getrennt prüfen. |
+| 7. Standortfreigabe prüfen | **Standortfunktion** · Mit ausgeschalteter Freigabe beginnen | B empfängt vor Freigabe keine neue Position. Nach einem optionalen Test mit zwei eigenen Geräten dieselbe Prüfung nach Widerruf wiederholen. |
+| 8. Wiedergabe prüfen | **Jellyfin** · Ein eigenes Testvideo auswählen | Die Bibliothek lädt. Bild und Ton funktionieren bei der Wiedergabe. |
+
+### Befunde festhalten
+
+Notiere jeden Schritt als **bestanden**, **abweichend** oder **in dieser Fassung nicht verfügbar**. Schreibe bei einer Abweichung auf, ob sie beim Öffnen, beim Speichern oder erst auf dem zweiten Gerät auftritt. Beispiel für einen Befund: „Android zeigt den Termin nach dem Speichern. Im Browser war ein anderer Kalenderfilter aktiv.“ Lösche anschließend die eigens angelegten Testeinträge und ziehe eine eventuell erteilte Standortfreigabe zurück.
 
 <a name="nachbauen"></a>
 
